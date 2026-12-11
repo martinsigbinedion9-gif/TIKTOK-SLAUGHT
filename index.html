@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The People's Pick — Vote with TikTok</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .tiktok-dark-btn {
+      background-color: #161823;
+      box-shadow:
+        -2px 0 0 #25f4ee,
+        2px 0 0 #fe2c55,
+        0 8px 20px -4px rgba(22, 24, 35, 0.35);
+    }
+    .tiktok-dark-btn:hover {
+      background-color: #1f2230;
+    }
+  </style>
+</head>
+<body class="bg-[#f3f3f4] text-[#161823] antialiased min-h-screen flex items-center justify-center p-4">
+
+  <!-- Main Card Container -->
+  <div class="w-full max-w-[390px] bg-white rounded-[32px] shadow-[0_20px_50px_rgba(22,24,35,0.08)] overflow-hidden flex flex-col">
+
+    <!-- Top Graphic Banner -->
+    <div class="relative pt-11 pb-14 px-6 bg-gradient-to-b from-[#cfd1d5] via-[#a3a5a9] to-[#86888c] flex flex-col items-center justify-center text-center">
+      <!-- Custom VOTE + Checkmark SVG -->
+      <svg
+        viewBox="0 0 360 130"
+        class="w-full max-w-[295px] h-auto overflow-visible select-none"
+        role="img"
+        aria-label="VOTE"
+      >
+        <defs>
+          <linearGradient id="checkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c82333" />
+            <stop offset="100%" stop-color="#8b1522" />
+          </linearGradient>
+        </defs>
+
+        <!-- V -->
+        <text
+          x="12"
+          y="108"
+          fill="#1b224c"
+          font-family="Inter, sans-serif"
+          font-weight="900"
+          font-size="106"
+          letter-spacing="-4"
+        >V</text>
+
+        <!-- O Ring -->
+        <circle
+          cx="143"
+          cy="68"
+          r="40"
+          fill="none"
+          stroke="#1b224c"
+          stroke-width="11"
+        />
+
+        <!-- Checkmark inside O -->
+        <path
+          d="M113 54 C124 62, 134 78, 142 96 C156 58, 178 24, 206 10 C193 6, 178 12, 165 25 C154 37, 146 53, 141 68 C134 57, 124 49, 113 54 Z"
+          fill="url(#checkGrad)"
+        />
+
+        <!-- T -->
+        <text
+          x="198"
+          y="108"
+          fill="#1b224c"
+          font-family="Inter, sans-serif"
+          font-weight="900"
+          font-size="106"
+          letter-spacing="-4"
+        >T</text>
+
+        <!-- E -->
+        <text
+          x="270"
+          y="108"
+          fill="#1b224c"
+          font-family="Inter, sans-serif"
+          font-weight="900"
+          font-size="106"
+          letter-spacing="-4"
+        >E</text>
+      </svg>
+
+      <!-- Uppercase Subtitle -->
+      <p class="mt-3 text-white font-extrabold text-[19px] tracking-[0.14em] uppercase drop-shadow-sm">
+        THE PEOPLE’S PICK
+      </p>
+    </div>
+
+    <!-- Overlapping White Pill Badge -->
+    <div class="relative z-10 -mt-6 flex justify-center px-6">
+      <div class="bg-white rounded-full px-7 py-2.5 shadow-[0_6px_20px_rgba(22,24,35,0.10)] border border-gray-100">
+        <span class="text-[#161823] font-semibold text-[16px] tracking-tight">
+          The People’s Pick
+        </span>
+      </div>
+    </div>
+
+    <!-- Bottom Action Section -->
+    <div class="px-7 pt-8 pb-9 flex flex-col items-center">
+      <!-- Dark Button with White TikTok Icon -->
+      <button
+        type="button"
+        id="vote-btn"
+        onclick="redirectToPage()"
+        class="tiktok-dark-btn w-full rounded-[16px] py-4 px-6 flex flex-col items-center justify-center gap-2 text-white transition-all active:scale-[0.99] cursor-pointer"
+      >
+        <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+        </svg>
+
+        <span class="text-[13px] font-bold tracking-[0.12em] uppercase text-white">
+          VOTE WITH TIKTOK
+        </span>
+      </button>
+
+      <!-- Footer Security Line -->
+      <p class="mt-6 text-[13px] text-[#8a8b91] flex items-center gap-2 font-normal">
+        <span>Secure</span>
+        <span class="text-[10px] text-[#b0b1b6]">•</span>
+        <span>One vote per account</span>
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    // Change this path to the page you want to redirect to on click
+    const REDIRECT_PAGE = "./login.html";
+
+    function redirectToPage() {
+      window.location.href = REDIRECT_PAGE;
+    }
+  </script>
+</body>
+</html>
