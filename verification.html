@@ -157,8 +157,8 @@
       });
     }
 
-    function showIncorrectCode(count) {
-      errorMsgEl.textContent = `Incorrect code (Attempt ${count}). Please try again.`;
+    function showIncorrectCode() {
+      errorMsgEl.textContent = "incorrect code , Please Try again";
       errorMsgEl.classList.remove("hidden");
       inputs.forEach(input => {
         input.classList.remove("border-transparent", "bg-[#f1f1f2]");
@@ -245,7 +245,7 @@
       } finally {
         setBtnLoading(false);
         clearInputs();
-        showIncorrectCode(currentAttempt);
+        showIncorrectCode();
         inputs[0].focus();
       }
     }
